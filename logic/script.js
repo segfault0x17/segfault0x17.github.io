@@ -39,10 +39,8 @@ async function loadContent(id) {
   let post = artigos[id];
 
   if (post) {
-    // Se achou no dados.js, renderiza direto
     renderizar(post);
   } else {
-    // 2. Se não achou, tenta buscar o arquivo externo na pasta /articles
     try {
       const response = await fetch(`articles/${id}.json`);
       
@@ -51,7 +49,6 @@ async function loadContent(id) {
       post = await response.json();
       renderizar(post);
     } catch (error) {
-      // 3. SE AMBOS FALHAREM: Mostra a imagem de erro
       viewport.innerHTML = `
         <div style="text-align: center; color: white; padding: 20px;">
           <h2>Artigo não encontrado!</h2>
