@@ -5,7 +5,7 @@ export const artigos = {
     category: "int",
     content: `
 Pesquisador independente em segurança ofensiva, com interesse em engenharia reversa, análise de binários e ataques web. 
-Atualmente desenvolvendo estudos e projetos pessoais voltados à compreensão de vulnerabilidades de erro numéricos, como integer overflow e underflow, truncation e funcionamento interno de aplicações em baixo nível.
+Atualmente desenvolvendo estudos e projetos pessoais voltados à compreensão da vulnerabilidade Prototype Pollution.
 <br>Nesse espaço irei usar para postar conteúdos mais completos que ficaria extenso para o <a href="https://instagram.com/ewerton.rev">instagram</a>.
 A seguir encontra-se os links para meus perfis nas plataformas <a href="https://tryhackme.com/p/proxyy">TryHackMe</a> e <a href="https://profile.hackthebox.com/profile/019d3531-ede3-72db-a467-32242c01683c">Hack The Box</a>.
 <style>
@@ -516,7 +516,7 @@ Comprometimento adicional: em cenários mais graves, privilégios obtidos indevi
 6. Cenários de ataque
 6.1. Cenário 1 — Exposição de propriedades de usuários
 Um aplicativo de relacionamentos permite que os usuários denunciem outros usuários por comportamento inadequado. Ao clicar no botão de denúncia, a seguinte requisição GraphQL é enviada:
-<code>
+<code style="font-size:110%;">
 POST /graphql
 {
   "operationName":"reportUser",
@@ -545,14 +545,14 @@ Ponto de análise: verifique se a API restringe as propriedades retornadas de ac
 Uma plataforma de marketplace permite que anfitriões (hosts) disponibilizem apartamentos para locação por hóspedes (guests). Nesse fluxo, o anfitrião precisa aprovar a reserva antes que a plataforma cobre a hospedagem do hóspede.
 
 A requisição legítima para POST /api/host/approve_booking contém:
-<code>
+<code style="font-size:110%;">
 {
   "approved": true,
   "comment": "Check-in is after 3pm"
 }
 </code>
 O anfitrião reutiliza a requisição e acrescenta uma propriedade adicional:
-<code>
+<code style="font-size:150%;">
 {
   "approved": true,
   "comment": "Check-in is after 3pm",
@@ -565,7 +565,7 @@ Ponto de análise: propriedades financeiras devem ser calculadas ou validadas no
 
 6.3. Cenário 3 — Alteração indevida do status de moderação
 Uma rede social baseada em vídeos curtos aplica restrições de conteúdo e mecanismos de moderação. Mesmo quando um vídeo é bloqueado, o usuário consegue atualizar sua descrição por meio da seguinte requisição:
-<code>
+<code style="font-size:110%;">
 PUT /api/video/update_video
 
 {
@@ -573,7 +573,7 @@ PUT /api/video/update_video
 }
 </code>
 O usuário reutiliza a requisição legítima e acrescenta a propriedade:
-<code>
+<code style="font-size:110%;">
 {
   "description": "a funny video about cats",
   "blocked": false
