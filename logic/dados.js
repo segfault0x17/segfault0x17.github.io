@@ -552,7 +552,7 @@ A requisição legítima para POST /api/host/approve_booking contém:
 }
 </code>
 O anfitrião reutiliza a requisição e acrescenta uma propriedade adicional:
-<code style="font-size:150%;">
+<code style="font-size:110%;">
 {
   "approved": true,
   "comment": "Check-in is after 3pm",
