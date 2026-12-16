@@ -6,11 +6,11 @@ const text = "welcome to wired... loading fragments";
 
 let motorDeEscrever;
 
-// Estado do conteúdo atualmente aberto
 let artigoAtual = null;
 let elementoAtual = null;
+let navegacaoInterna = false;
 
-// Coloca um texto inicial com o cursor
+// Terminal animado
 terminal.innerHTML = "<span class='cursor'>$</span>";
 
 function type() {
@@ -32,45 +32,50 @@ function type() {
 terminal.addEventListener("mouseenter", type);
 
 
-// Carrega, abre ou recolhe um artigo
+// Atualiza a URL sem recarregar a página
+function atualizarHash(id) {
+  const novaUrl = id
+    ? `${window.location.pathname}${window.location.search}#${id}`
+    : `${window.location.pathname}${window.location.search}`;
+
+  history.pushState({}, '', novaUrl);
+}
+
+
+// Abre, carrega ou recolhe um artigo
 async function loadContent(id, elemento = null) {
   const viewport = document.getElementById('content-viewport');
   const btn = document.getElementById('voidbutton');
 
-  // Se o mesmo artigo estiver aberto, recolhe
+  // Mesmo artigo aberto: recolhe
   if (
     viewport.style.display === 'block' &&
     viewport.dataset.articleId === id
   ) {
     viewport.style.display = 'none';
-    btn.style.display = 'none';
-
-    // Limpa o conteúdo visual
     viewport.innerHTML = '';
-
-    // Remove a identificação do artigo aberto
+    viewport.style.background = 'transparent';
     viewport.dataset.articleId = '';
 
-    artigoAtual = null;
+    btn.style.display = 'none';
 
-    // Volta suavemente à fragmento clicada
     const destino = elemento || elementoAtual;
 
+    artigoAtual = null;
+    elementoAtual = null;
+
+    // Remove o hash quando o artigo é fechado
+    navegacaoInterna = true;
+    atualizarHash('');
+    navegacaoInterna = false;
+
+    // Volta à origem do clique
     if (destino) {
       destino.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
       });
     }
-
-    elementoAtual = null;
-
-    // Remove o hash sem recarregar a página
-    history.pushState(
-      {},
-      '',
-      window.location.pathname + window.location.search
-    );
 
     return;
   }
@@ -80,6 +85,13 @@ async function loadContent(id, elemento = null) {
 
   if (elemento) {
     elementoAtual = elemento;
+  }
+
+  // Garante que a URL represente o artigo aberto
+  if (window.location.hash !== `#${id}`) {
+    navegacaoInterna = true;
+    atualizarHash(id);
+    navegacaoInterna = false;
   }
 
   let post = artigos[id];
@@ -122,7 +134,7 @@ async function loadContent(id, elemento = null) {
     }
   }
 
-  // Renderiza o artigo no viewport
+  // Renderiza o artigo
   function renderizar(conteudo) {
     const dicionarioCategorias = {
       'rev': 'Reverse Engineering',
@@ -138,7 +150,6 @@ async function loadContent(id, elemento = null) {
 
     const sigla = conteudo.category.toLowerCase();
     const nomeCompleto = dicionarioCategorias[sigla] || sigla;
-
     const categoriaFormatada = `${nomeCompleto.toUpperCase()}//`;
 
     viewport.innerHTML = `
@@ -163,7 +174,7 @@ async function loadContent(id, elemento = null) {
 }
 
 
-// Trata os cliques nos artigos
+// Cliques nos artigos da página
 document.addEventListener('click', event => {
   const link = event.target.closest('.fragment a');
 
@@ -178,19 +189,44 @@ document.addEventListener('click', event => {
 });
 
 
-// Carrega artigos quando a URL contém um hash
+// Trata a navegação por URL, incluindo links compartilhados
 function handleRouting() {
+  if (navegacaoInterna) return;
+
   const articleId = window.location.hash.slice(1);
 
-  if (articleId && artigos[articleId]) {
-    loadContent(articleId);
+  if (articleId) {
+    // Recupera o elemento correspondente, se existir
+    const link = document.querySelector(
+      `.fragment a[href="#${articleId}"]`
+    );
+
+    const elemento = link?.closest('.fragment') || null;
+
+    loadContent(articleId, elemento);
+  } else {
+    const viewport = document.getElementById('content-viewport');
+    const btn = document.getElementById('voidbutton');
+
+    viewport.innerHTML = '';
+    viewport.style.background = 'transparent';
+    viewport.style.display = 'none';
+    viewport.dataset.articleId = '';
+
+    btn.style.display = 'none';
+
+    artigoAtual = null;
+    elementoAtual = null;
   }
 }
 
+
+// Inicialização e navegação do navegador
 window.addEventListener('load', handleRouting);
+window.addEventListener('popstate', handleRouting);
 
 
-// Botão para fechar o artigo e voltar ao topo
+// Botão backbutton
 function backButton() {
   const viewport = document.getElementById('content-viewport');
   const btn = document.getElementById('voidbutton');
@@ -205,11 +241,9 @@ function backButton() {
   artigoAtual = null;
   elementoAtual = null;
 
-  history.pushState(
-    {},
-    '',
-    window.location.pathname + window.location.search
-  );
+  navegacaoInterna = true;
+  atualizarHash('');
+  navegacaoInterna = false;
 
   window.scrollTo({
     top: 0,
@@ -237,6 +271,6 @@ function type2() {
 type2();
 
 
-// Torna as funções acessíveis ao HTML
+// Disponibiliza funções para o HTML
 window.loadContent = loadContent;
 window.backButton = backButton;
