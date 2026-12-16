@@ -269,13 +269,14 @@
     }
 
     .content-area .texto-artigo{
-      font-size: 8px;
+      font-size: 10px;
       line-height: 1.7;
       color: #ffffff;
       margin-top: 15px;
       text-align: left;
       padding-right: 20%;
       font-family: "Press Start 2P", system-ui;
+      letter-spacing: 2px;
       overflow-wrap: normal; /* Quebra a palavra se ela for maior que o container */   /* Garante a compatibilidade */
     }
 
@@ -347,10 +348,11 @@
       }
 
       .content-area .texto-artigo {
-          font-size: 14px;
+          font-size: 15px;
           line-height: 1.0;
           color: #ffffff;
           font-family: "Radjani", system-ui;
+          letter-spacing: 2px;
           text-align: justify;
           font-weight: 500;
           width: 120%;
