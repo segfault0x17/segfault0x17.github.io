@@ -468,6 +468,13 @@ E isso nunca deixou de ser relevante.
   date: "11-12-2026",
   category: "web",
   content: `
+1. Contexto
+2. Como a BOPLA se manifesta
+3. Por que a BOPLA é perigosa?
+4. Impactos potenciais
+5. Recomendações de prevenção
+6. Cenários de ataque
+7. Conclusão e principais pontos
 
 1. Contexto
 A Broken Object Property Level Authorization (BOPLA), ou falha de autorização no nível de propriedades de objetos, ocorre quando uma API permite que um usuário leia ou modifique propriedades de um objeto sem possuir autorização para realizar essas operações. O problema não está necessariamente no acesso ao objeto inteiro, mas na ausência de controles adequados sobre cada propriedade exposta.
