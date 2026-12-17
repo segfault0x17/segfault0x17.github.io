@@ -2,7 +2,7 @@
 import { artigos } from './dados.js';
 
 const terminal = document.getElementById("terminal");
-const text = "welcome to wired... loading fragments";
+const text = "welcome to wired... fragments loaded.";
 
 let motorDeEscrever;
 
