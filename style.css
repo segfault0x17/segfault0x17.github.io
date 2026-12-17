@@ -269,14 +269,14 @@
     }
 
     .content-area .texto-artigo{
-      font-size: 10px;
+      font-size: 11px;
       line-height: 1.7;
       color: #ffffff;
       margin-top: 15px;
       text-align: left;
       padding-right: 20%;
-      font-family: "Press Start 2P", system-ui;
-      letter-spacing: 2px;
+      font-family: "arial", monospace;
+      letter-spacing: 1.5px;
       overflow-wrap: normal; /* Quebra a palavra se ela for maior que o container */   /* Garante a compatibilidade */
     }
 
