@@ -28,17 +28,6 @@
 
     .logo-Container{
       width: 550px;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 80px),
-                            linear-gradient(to right, transparent, black 5%, black 85%, transparent),
-                            linear-gradient(to top, transparent 0px, black 10px);
-      mask-image: linear-gradient(to bottom, transparent 0px, black 30px),
-                    linear-gradient(to right, transparent, black 5%, black 85%, transparent),
-                    linear-gradient(to top, transparent 0px, black 10px);
-        
-        /* Essencial para combinar os dois gradientes (horizontal e vertical) */
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
-
       max-width: 100%; /* Nunca será maior que o container pai */
       height: auto;    /* Mantém a proporção para não achatar */
       display: block;  /* Remove espaços indesejados abaixo da imagem */
