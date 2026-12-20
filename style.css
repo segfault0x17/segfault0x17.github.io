@@ -350,7 +350,7 @@
         display: flex;
         position: absolute;
         flex-direction: column;
-        top: 40px;
+        top: 20px;
         right: 10px;
         font-size: 20px; /* Ícones menores */
       }
