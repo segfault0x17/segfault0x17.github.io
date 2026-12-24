@@ -247,6 +247,10 @@
       text-transform: uppercase;
     }
 
+    .content-area a {
+      text-decoration: underline;
+    }
+
     .content-area .texto-artigo{
       font-size: 13px;
       line-height: 1.7;
