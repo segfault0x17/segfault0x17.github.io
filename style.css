@@ -5,7 +5,7 @@
     }
     
     body {
-      font-family: "Press Start 2P", system-ui;
+      font-family: "Arial", system-ui;
       font-weight: 400;
       font-style: normal;
       width: 100%;
@@ -50,10 +50,10 @@
 
     .fragment {
       position: relative;
-      border: 1px solid #000000;
-      padding-top: 5px;
+      border: 1px solid #919092;
+      padding-top: 2px;
       line-height: 1.7;
-      padding-bottom: 5px;
+      padding-bottom: 2px;
       left: -1px;
       width: 100%;
       cursor: pointer;
@@ -61,11 +61,11 @@
     }
 
     .fragment:nth-of-type(odd) {
-    background-color: #4f2388;
+    background-color: #a211f7;
 }
 
     .fragment:nth-of-type(even) {
-        background-color: #290480;
+        background-color: #7305a7;
     }
 
     .overlay {
@@ -92,13 +92,6 @@
       opacity: 0.8;
     }
 
-    .fragmentVOID:hover .overlay{
-      background: rgba(255, 255, 255, 0.05);
-      color: #ff3b3b;
-      font-size: 0.7em;
-      opacity: 0.8;
-    }
-
     .fragment:hover{
       animation: fragment 0.2s infinite;
     }
@@ -113,7 +106,7 @@
     }
 
     .prefix {
-      font-size: 8px;
+      font-size: 7px;
       color: #f3efef;
       margin-top: 2px;
       margin-left: 10px;
@@ -122,7 +115,7 @@
     }
     
     .titleContent {
-      font-size: 10px;
+      font-size: 8px;
       color: #edf1f0;
       margin-top: 2px;
       margin-left: 10px;
@@ -203,7 +196,7 @@
     }
 
     .voidbutton:hover{
-      color: #00ff9f
+      color: #6A0DAD
     }
 
     .foot{
@@ -285,7 +278,7 @@
     }
 
     .social-container a:hover {
-      color: #8c918c;
+      color: #6A0DAD;
     }
 
     .categoria-topo{
