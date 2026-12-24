@@ -60,15 +60,12 @@
       background: rgba(0, 0, 0, 5);
     }
 
-    .fragmentVOID {
-      position: relative;
-      border: 1px solid #000000;
-      padding-top: 5px;
-      padding-bottom: 5px;
-      left: -1px;
-      width: 100%;
-      cursor: pointer;
-      background: rgba(0, 0, 0, 5);
+    .fragment:nth-of-type(odd) {
+    background-color: #4f2388;
+}
+
+    .fragment:nth-of-type(even) {
+        background-color: #290480;
     }
 
     .overlay {
@@ -117,7 +114,7 @@
 
     .prefix {
       font-size: 8px;
-      color: #494848;
+      color: #f3efef;
       margin-top: 2px;
       margin-left: 10px;
       letter-spacing: 2px;
@@ -126,7 +123,7 @@
     
     .titleContent {
       font-size: 10px;
-      color: #9CA3A1;
+      color: #edf1f0;
       margin-top: 2px;
       margin-left: 10px;
       letter-spacing: 2px;
