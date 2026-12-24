@@ -8,12 +8,10 @@ Pesquisador independente em segurança ofensiva, com interesse em engenharia rev
 Atualmente desenvolvendo estudos e projetos pessoais voltados à compreensão da vulnerabilidade em MCP Servers.
 <br>Nesse espaço irei usar para postar conteúdos mais completos que ficaria extenso para o <a href="https://instagram.com/ewerton.rev">instagram</a>.
 A seguir encontra-se os links para meus perfis nas plataformas <a href="https://tryhackme.com/p/proxyy">TryHackMe</a> e <a href="https://profile.hackthebox.com/profile/019d3531-ede3-72db-a467-32242c01683c">Hack The Box</a>.
-<style>
-    a {text-decoration: underline}
-</style>
+
     `,
   },
-  "fragment_002": {
+  "fragment_001": {
     title: "XOR por baixo dos panos: o que o debugger revela",
     date: "27-04-2026",
     category: "rev",
@@ -208,7 +206,7 @@ O dado nunca deixou de estar ali.
 Só estava esperando você observar no momento certo.
     `
   },
-  "fragment_003": {
+  "fragment_002": {
     title: "Aquisição de Dump de Memória em Linux",
     date: "03-05-2026",
     category: "artf",
@@ -265,7 +263,7 @@ Realizar a aquisição de memória é algo importante, simples e de enorme valor
 
  `
   },
-  "fragment_004":{
+  "fragment_003":{
     title: "CALL REG & JMP ESP: Os Trampolins Clássicos da Exploração de Binários",
     date: "13-05-2026",
     category: "pwn",
@@ -463,7 +461,7 @@ controlar o fluxo de execução usando o estado interno do processo.
 E isso nunca deixou de ser relevante.
     `
   },
-  "fragment_007":{
+  "fragment_006":{
   title: "BOPLA: Falhas de Autorização no Nível de Propriedades de Objetos ",
   date: "11-12-2026",
   category: "web",
