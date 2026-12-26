@@ -87,8 +87,8 @@
     
     .fragment:hover .overlay{
       background: rgba(255, 255, 255, 0.05);
-      color: #ff3b3b;
-      font-size: 0.7em;
+      color: #070707;
+      font-size: 0.9em;
       opacity: 0.8;
     }
 
