@@ -60,12 +60,12 @@
       background: rgba(0, 0, 0, 5);
     }
 
-    .fragment:nth-of-type(odd) {
-    background-color: #a211f7;
-}
+    .fragment:nth-child(odd) {
+        background-color: #6849A0;
+    }
 
-    .fragment:nth-of-type(even) {
-        background-color: #7305a7;
+    .fragment:nth-child(even) {
+        background-color: #50377F;
     }
 
     .overlay {
@@ -108,16 +108,16 @@
     .prefix {
       font-size: 7px;
       color: #f3efef;
-      margin-top: 2px;
+      margin-top: 0px;
       margin-left: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
     
     .titleContent {
-      font-size: 8px;
+      font-size: 9px;
       color: #edf1f0;
-      margin-top: 2px;
+      margin-top: -3px;
       margin-left: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
